@@ -286,6 +286,12 @@
   border-bottom: 0;
 }
 
+@media (max-width: 639px) {
+  .lite-table-wrap > table {
+    min-width: 500px;
+  }
+}
+
 .lite-prose td:first-child,
 .lite-prose th:first-child {
   min-width: 132px;
