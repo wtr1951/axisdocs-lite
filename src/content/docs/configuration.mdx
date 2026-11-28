@@ -1,0 +1,52 @@
+---
+title: Configuration
+description: Customize Precision Slate CSS tokens, automatic dark and light color schemes, OFL fonts, and dual-theme Shiki code blocks.
+section: Guides
+order: 2
+---
+
+import Callout from '../../components/Callout.astro';
+
+Visual tokens, typography, and syntax highlighting rules live in `src/styles/global.css` and `astro.config.mjs`.
+
+## Precision Slate Color Tokens
+
+Color tokens use CSS custom properties mapped into Tailwind CSS v4 `@theme`. Dark mode is the default palette, paired with a `prefers-color-scheme: light` surface for automatic system adaptation.
+
+```css
+:root {
+  color-scheme: dark light;
+  --surface-canvas: #090A0D;
+  --surface-1: #101217;
+  --surface-2: #171A21;
+  --ink-primary: #F3F4F6;
+  --ink-secondary: #9CA3AF;
+  --accent-primary: #3B82F6;
+  --accent-fill: #2563EB;
+  --accent-ink: #FFFFFF;
+}
+```
+
+<Callout variant="tip" title="WCAG AA contrast">
+  Solid primary buttons use `--accent-fill` (`#2563EB`) with `#FFFFFF` ink for a 5.17:1 contrast ratio, while secondary text uses `#9CA3AF` on dark surfaces and `#475569` on light surfaces.
+</Callout>
+
+## Self-Hosted OFL Typography
+
+`BaseLayout.astro` imports `@fontsource-variable/geist` for UI copy and `@fontsource-variable/jetbrains-mono` for code blocks and `tabular-nums` data tables. Both font packages ship under `OFL-1.1` and are bundled locally into `./dist/_astro/` with zero external font requests.
+
+## Dual-Theme Shiki Highlighting
+
+`astro.config.mjs` sets `defaultColor: false` with `github-light` and `github-dark` themes so Shiki emits `--shiki-light` and `--shiki-dark` custom properties instead of hardcoded inline colors:
+
+```js
+markdown: {
+  shikiConfig: {
+    themes: {
+      light: 'github-light',
+      dark: 'github-dark',
+    },
+    defaultColor: false,
+  },
+}
+```

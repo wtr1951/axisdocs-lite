@@ -1,0 +1,181 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface DocNavItem {
+  slug: string;
+  title: string;
+  section: string;
+  order: number;
+}
+
+export interface DocHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  section: string;
+  currentSlug: string;
+  docs: DocNavItem[];
+  headings?: DocHeading[];
+  prevDoc?: DocNavItem;
+  nextDoc?: DocNavItem;
+}
+
+const { title, description, section, currentSlug, docs, headings = [], prevDoc, nextDoc } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const sections: Array<{ name: string; items: DocNavItem[] }> = [];
+for (const doc of docs) {
+  let group = sections.find((item) => item.name === doc.section);
+  if (!group) {
+    group = { name: doc.section, items: [] };
+    sections.push(group);
+  }
+  group.items.push(doc);
+}
+---
+
+<BaseLayout title={`${title} | AxisDocs Lite`} description={description}>
+  <div class="mx-auto max-w-[1400px] px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+    <div class="mb-5 md:hidden">
+      <button
+        type="button"
+        id="docs-nav-toggle"
+        aria-expanded="false"
+        aria-controls="docs-sidebar-nav"
+        class="inline-flex min-h-[44px] w-full items-center justify-between rounded-[6px] border border-border-strong bg-surface-1 px-4 text-sm font-medium text-ink-primary"
+      >
+        <span>Navigation: {title}</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M4 6L8 10L12 6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)] md:gap-10 xl:grid-cols-[240px_minmax(0,68ch)_200px] xl:justify-between xl:gap-12">
+      <nav
+        id="docs-sidebar-nav"
+        aria-label="Documentation"
+        class="hidden rounded-[6px] border border-border-subtle bg-surface-1 p-3 md:block md:self-start md:border-0 md:bg-transparent md:p-0"
+      >
+        <div class="space-y-5">
+          {sections.map((group) => (
+            <div>
+              <h2 class="px-3 pb-1.5 font-mono text-xs font-medium text-ink-secondary">
+                {group.name}
+              </h2>
+              <ul class="space-y-0.5 border-l border-border-subtle">
+                {group.items.map((item) => {
+                  const isActive = item.slug === currentSlug;
+                  return (
+                    <li>
+                      <a
+                        href={`/docs/${item.slug}`}
+                        aria-current={isActive ? 'page' : undefined}
+                        class={`-ml-px flex min-h-[44px] items-center border-l-2 px-3 text-sm transition-colors ${
+                          isActive
+                            ? 'border-accent bg-surface-2 font-medium text-ink-primary'
+                            : 'border-transparent text-ink-secondary hover:border-border-strong hover:text-ink-primary'
+                        }`}
+                      >
+                        {item.title}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </nav>
+
+      <article class="min-w-0">
+        <header class="space-y-3 border-b border-border-subtle pb-6">
+          <p class="font-mono text-xs text-ink-secondary">{section}</p>
+          <h1 class="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-ink-primary">
+            {title}
+          </h1>
+          <p class="max-w-[65ch] text-base leading-[1.6] text-ink-secondary">
+            {description}
+          </p>
+        </header>
+
+        <div class="lite-prose mt-8">
+          <slot />
+        </div>
+
+        {(prevDoc || nextDoc) && (
+          <nav
+            aria-label="Pagination"
+            class="mt-12 grid grid-cols-1 gap-4 border-t border-border-subtle pt-6 sm:grid-cols-2"
+          >
+            {prevDoc ? (
+              <a
+                href={`/docs/${prevDoc.slug}`}
+                class="flex min-h-[44px] flex-col justify-center rounded-[6px] border border-border-subtle bg-surface-1 px-4 py-3 transition-colors hover:border-border-strong"
+              >
+                <span class="font-mono text-xs text-ink-secondary">Previous</span>
+                <span class="mt-0.5 text-sm font-medium text-ink-primary">{prevDoc.title}</span>
+              </a>
+            ) : (
+              <div class="hidden sm:block" aria-hidden="true" />
+            )}
+
+            {nextDoc && (
+              <a
+                href={`/docs/${nextDoc.slug}`}
+                class="flex min-h-[44px] flex-col justify-center rounded-[6px] border border-border-subtle bg-surface-1 px-4 py-3 transition-colors hover:border-border-strong sm:text-right"
+              >
+                <span class="font-mono text-xs text-ink-secondary">Next</span>
+                <span class="mt-0.5 text-sm font-medium text-ink-primary">{nextDoc.title}</span>
+              </a>
+            )}
+          </nav>
+        )}
+      </article>
+
+      <aside aria-label="On this page" class="hidden xl:block">
+        <div class="sticky top-[84px] space-y-2.5 border-l border-border-subtle pl-4">
+          <p class="font-mono text-xs font-medium text-ink-primary">On this page</p>
+          {tocHeadings.length > 0 && (
+            <ul class="space-y-1.5 text-[13px] leading-[1.5]">
+              {tocHeadings.map((heading) => (
+                <li class={heading.depth === 3 ? 'pl-3' : undefined}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="block py-0.5 text-ink-secondary transition-colors hover:text-ink-primary"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('docs-nav-toggle');
+    const nav = document.getElementById('docs-sidebar-nav');
+
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        nav.classList.toggle('hidden', isOpen);
+      });
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+title: Deployment
+description: Build static assets with passthroughImageService and host on Cloudflare Workers Static Assets or any static CDN.
+section: Guides
+order: 3
+---
+
+import Callout from '../../components/Callout.astro';
+
+`axisdocs-lite` compiles to pure static HTML, CSS, and font assets inside `./dist`.
+
+## Static Build Output
+
+`astro.config.mjs` configures `output: 'static'` and `passthroughImageService()` from `astro/config`. Passing images through unchanged avoids invoking native `sharp` binaries during build while keeping `./dist` portable across static hosts.
+
+```bash
+pnpm check
+pnpm build
+```
+
+## Cloudflare Workers Static Assets
+
+To serve the compiled `./dist` folder on Cloudflare Workers without legacy Pages presets, add a `wrangler.jsonc` at your project root:
+
+```jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-axisdocs-site",
+  "compatibility_date": "2026-11-22",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
+```
+
+<Callout variant="warning" title="Commercial Pro features">
+  Static `<dialog>` search (`Ctrl+K`), interactive multi-language API request/response tabs, `Copy for LLMs` export, automated OpenGraph image generation, and Creem webhook fulfillment are included in AxisDocs Pro at https://templates.xyside.com.
+</Callout>

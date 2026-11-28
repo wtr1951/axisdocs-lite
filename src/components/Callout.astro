@@ -1,0 +1,41 @@
+---
+interface Props {
+  variant?: 'note' | 'tip' | 'warning';
+  title?: string;
+}
+
+const { variant = 'note', title } = Astro.props;
+
+const defaultTitles: Record<'note' | 'tip' | 'warning', string> = {
+  note: 'Note',
+  tip: 'Tip',
+  warning: 'Warning',
+};
+
+const borderStyles: Record<'note' | 'tip' | 'warning', string> = {
+  note: 'border-l-accent',
+  tip: 'border-l-signal-ok',
+  warning: 'border-l-signal-warn',
+};
+
+const dotStyles: Record<'note' | 'tip' | 'warning', string> = {
+  note: 'bg-accent',
+  tip: 'bg-signal-ok',
+  warning: 'bg-signal-warn',
+};
+
+const resolvedTitle = title ?? defaultTitles[variant];
+---
+
+<aside
+  aria-label={resolvedTitle}
+  class={`my-5 rounded-[6px] border border-border-subtle border-l-2 bg-surface-1 px-4 py-3.5 text-sm leading-relaxed text-ink-secondary ${borderStyles[variant]}`}
+>
+  <p class="mb-1.5 flex items-center gap-2 font-sans text-sm font-semibold text-ink-primary">
+    <span class={`h-1.5 w-1.5 shrink-0 rounded-full ${dotStyles[variant]}`} aria-hidden="true"></span>
+    <span>{resolvedTitle}</span>
+  </p>
+  <div class="space-y-2 [&>p]:m-0">
+    <slot />
+  </div>
+</aside>

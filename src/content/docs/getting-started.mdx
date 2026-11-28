@@ -1,0 +1,65 @@
+---
+title: Getting Started
+description: Install AxisDocs Lite, inspect the standalone project layout, and build static documentation pages with Astro 5 and MDX.
+section: Overview
+order: 1
+---
+
+import Callout from '../../components/Callout.astro';
+
+`axisdocs-lite` is a standalone MIT starter built on Astro 5, Tailwind CSS v4, and typed MDX collections. It compiles to static HTML and CSS with zero heavy client framework JavaScript.
+
+## Installation
+
+Install dependencies and start the local development server:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:4321` to preview the landing page and documentation routes.
+
+<Callout variant="note" title="Zero workspace dependencies">
+  `packages/lite-theme` declares exact npm dependencies only. You can copy this folder into any standalone repository and run `pnpm install` without a parent monorepo.
+</Callout>
+
+## Project Structure
+
+```text
+lite-theme/
+├── astro.config.mjs
+├── package.json
+├── public/
+│   └── favicon.svg
+└── src/
+    ├── components/
+    │   └── Callout.astro
+    ├── content/
+    │   └── docs/
+    │       ├── getting-started.mdx
+    │       ├── configuration.mdx
+    │       └── deployment.mdx
+    ├── content.config.ts
+    ├── layouts/
+    │   ├── BaseLayout.astro
+    │   └── DocsLayout.astro
+    ├── pages/
+    │   ├── index.astro
+    │   └── docs/[...slug].astro
+    └── styles/
+        └── global.css
+```
+
+## Available Scripts
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Start the local Astro dev server with live reload |
+| `pnpm check` | Run `astro check` and `tsc --noEmit` across pages and schemas |
+| `pnpm build` | Compile static output to `./dist` |
+| `pnpm preview` | Serve the compiled `./dist` directory locally |
+
+## Authoring MDX Pages
+
+Every document under `src/content/docs/` uses the schema defined in `src/content.config.ts`. Add `title`, `description`, `section`, and `order` frontmatter fields to place a new page in the sidebar automatically.

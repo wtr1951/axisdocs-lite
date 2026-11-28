@@ -1,0 +1,292 @@
+---
+import { Code } from 'astro:components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const configSnippet = `import { defineConfig, passthroughImageService } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import mdx from '@astrojs/mdx';
+
+export default defineConfig({
+  output: 'static',
+  integrations: [mdx()],
+  image: { service: passthroughImageService() },
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
+    },
+  },
+  vite: { plugins: [tailwindcss()] },
+});`;
+
+const architectureSpecs = [
+  {
+    title: 'Zero Framework Runtime',
+    detail: 'Compiles to static HTML and CSS without bundling client React or Vue runtimes.',
+  },
+  {
+    title: 'Typed MDX Collections',
+    detail: 'Validates frontmatter schemas via Astro 5 glob loaders and builds sidebar navigation.',
+  },
+  {
+    title: 'Self-Hosted OFL Fonts',
+    detail: 'Bundles Geist Variable and JetBrains Mono Variable locally with tabular numeric alignment.',
+  },
+];
+
+const editionComparison = [
+  {
+    capability: 'Homepage and Changelog',
+    lite: 'Precision Slate split hero + hairline architecture grid',
+    pro: '3 switchable Hero scenarios + Monthly/Annual billing toggle + /changelog',
+  },
+  {
+    capability: 'Documentation and Search',
+    lite: 'Single-level MDX docs collection + responsive sidebar',
+    pro: 'v2/v1 versioned MDX + dual-pane ApiEndpoint + offline Pagefind dialog (Cmd/Ctrl+K) + Copy for LLMs',
+  },
+  {
+    capability: 'Themes and Navigation',
+    lite: 'Dark-first Precision Slate + automatic light mode parity',
+    pro: '4 calibrated WCAG AA studio themes + Zero-FOUC + Astro View Transitions',
+  },
+  {
+    capability: 'OG, SEO and Compliance',
+    lite: 'Canonical tags + SVG favicon + OpenGraph meta tags',
+    pro: 'Build-time 1200x630 Satori OG PNGs + JSON-LD + sitemap + /privacy, /terms, /refund',
+  },
+  {
+    capability: 'Delivery and Support',
+    lite: 'MIT public repository',
+    pro: 'Standalone ZIP + private Pro GitHub repo invite (1 or 5 seats) + Weekend Support SLA (Sat-Sun UTC+8)',
+  },
+];
+---
+
+<BaseLayout
+  title="AxisDocs Lite | MIT Astro 5 and Tailwind v4 Docs Starter"
+  description="Open-source Astro 5, Tailwind CSS v4, and MDX documentation starter with Precision Slate dark and light color schemes."
+>
+  <section
+    aria-labelledby="hero-heading"
+    class="flex min-h-[calc(100dvh-4rem)] flex-col justify-center py-12 lg:py-16"
+  >
+    <div class="mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="min-w-0 max-w-[60ch] space-y-6 lg:col-span-6">
+          <p class="font-mono text-xs text-ink-secondary">MIT Open-Source Starter</p>
+          <h1
+            id="hero-heading"
+            class="text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-ink-primary"
+          >
+            Developer documentation and product pages in one Astro repository.
+          </h1>
+          <p class="text-base leading-[1.6] text-ink-secondary">
+            Built with Astro 5, Tailwind CSS v4, and typed MDX collections. Ships static HTML with
+            dual-theme Shiki highlighting and automatic dark and light color schemes.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              href="/docs/getting-started"
+              class="inline-flex min-h-[44px] items-center rounded-[6px] bg-accent-fill px-5 text-sm font-medium text-accent-ink transition-colors hover:brightness-110"
+            >
+              Read Documentation
+            </a>
+            <a
+              href="#editions"
+              class="inline-flex min-h-[44px] items-center px-3 text-sm text-ink-secondary transition-colors hover:text-ink-primary"
+            >
+              Compare Editions
+            </a>
+          </div>
+        </div>
+
+        <div class="min-w-0 lg:col-span-6">
+          <div class="overflow-hidden rounded-[8px] border border-border-strong bg-surface-1">
+            <div class="flex flex-nowrap items-center justify-between gap-2 border-b border-border-subtle bg-surface-2 px-4 py-2.5 font-mono text-xs">
+              <span class="text-ink-primary">astro.config.mjs</span>
+              <span class="shrink-0 text-signal-ok">Static output</span>
+            </div>
+            <Code
+              code={configSnippet}
+              lang="js"
+              themes={{ light: 'github-light', dark: 'github-dark' }}
+              defaultColor={false}
+              class="code-scroll m-0 min-w-0 p-3.5 font-mono text-xs leading-[1.6] sm:p-5 sm:text-[13px] sm:leading-[1.65]"
+            />
+            <div class="flex flex-col items-start gap-1.5 border-t border-border-subtle bg-surface-2 px-4 py-3 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
+              <code class="min-w-0 break-words text-ink-primary">
+                pnpm install && pnpm build
+              </code>
+              <span class="shrink-0 text-ink-secondary">0KB client framework runtime</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Architecture" class="border-y border-border-subtle bg-surface-1">
+    <div class="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 divide-y divide-border-subtle md:grid-cols-3 md:divide-x md:divide-y-0">
+        {architectureSpecs.map((spec) => (
+          <div class="space-y-2 py-7 md:px-6 md:first:pl-0 md:last:pr-0">
+            <h2 class="text-base font-semibold tracking-[-0.015em] text-ink-primary">
+              {spec.title}
+            </h2>
+            <p class="max-w-[44ch] text-sm leading-[1.6] text-ink-secondary">
+              {spec.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="editions" aria-labelledby="editions-heading" class="py-14 lg:py-20">
+    <div class="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+      <div class="max-w-[65ch] space-y-2">
+        <h2
+          id="editions-heading"
+          class="text-[clamp(1.375rem,2.4vw,1.875rem)] font-semibold tracking-[-0.02em] text-ink-primary"
+        >
+          Lite and Pro Editions
+        </h2>
+        <p class="text-base leading-[1.6] text-ink-secondary">
+          Use AxisDocs Lite under the MIT license for single-level documentation, or explore
+          AxisDocs Pro at templates.xyside.com for native dialog search, multi-language API tabs, and automated GitHub delivery.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="flex flex-col justify-between rounded-[8px] border border-border-subtle bg-surface-1 p-6">
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between gap-4 border-b border-border-subtle pb-4">
+              <div>
+                <h3 class="text-lg font-semibold text-ink-primary">AxisDocs Lite</h3>
+                <p class="mt-1 text-sm text-ink-secondary">MIT Open-Source Starter</p>
+              </div>
+              <p class="font-mono text-2xl font-semibold tabular-nums text-ink-primary">$0</p>
+            </div>
+            <ul class="space-y-2.5 border-t border-border-subtle pt-3 text-sm text-ink-secondary">
+              <li class="flex items-start gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-signal-ok" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Precision Slate dark and light CSS tokens</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-signal-ok" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Single-level MDX content collection with responsive sidebar</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-signal-ok" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Dual-theme Shiki syntax highlighting</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-signal-ok" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Self-hosted Geist and JetBrains Mono OFL fonts</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-2">
+            <a
+              href="/docs/getting-started"
+              class="inline-flex min-h-[44px] items-center rounded-[6px] border border-border-strong bg-surface-2 px-4 text-sm font-medium text-ink-primary transition-colors hover:border-accent"
+            >
+              Start with Lite
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-[8px] border border-border-strong bg-surface-1 p-6">
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between gap-4 border-b border-border-subtle pb-4">
+              <div>
+                <h3 class="text-lg font-semibold text-ink-primary">AxisDocs Pro</h3>
+                <p class="mt-1 text-sm text-ink-secondary">Commercial Solo ($49) / Team ($99)</p>
+              </div>
+              <p class="font-mono text-2xl font-semibold tabular-nums text-ink-primary">$49</p>
+            </div>
+            <ul class="space-y-2.5 border-t border-border-subtle pt-3 text-sm text-ink-secondary">
+              <li class="flex items-start gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-accent" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>4 WCAG AA studio themes + 3 switchable Hero scenarios + /changelog</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-accent" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Multi-version v2/v1 MDX docs, dual-pane ApiEndpoint, and offline Pagefind search</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-accent" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Build-time 1200x630 Satori OG PNGs, JSON-LD, sitemap, and legal trio routes</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="mt-1 shrink-0 text-accent" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Standalone ZIP + private Pro GitHub repo invite (1 or 5 seats)</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-2">
+            <a
+              href="https://templates.xyside.com"
+              class="inline-flex min-h-[44px] items-center rounded-[6px] bg-accent-fill px-4 text-sm font-medium text-accent-ink transition-colors hover:brightness-110"
+            >
+              View Pro at templates.xyside.com
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 rounded-[8px] border border-border-subtle bg-surface-1 md:overflow-x-auto">
+        <table class="block w-full border-collapse text-left text-sm md:table md:min-w-[600px]">
+          <thead class="hidden md:table-header-group">
+            <tr class="border-b border-border-subtle bg-surface-2 font-mono text-xs text-ink-secondary">
+              <th scope="col" class="px-4 py-3 font-medium">Capability</th>
+              <th scope="col" class="px-4 py-3 font-medium tabular-nums">Lite ($0, MIT)</th>
+              <th scope="col" class="px-4 py-3 font-medium tabular-nums text-ink-primary">Pro ($49 / $99)</th>
+            </tr>
+          </thead>
+          <tbody class="block divide-y divide-border-subtle md:table-row-group">
+            {editionComparison.map((row) => (
+              <tr class="block space-y-2.5 p-4 md:table-row md:space-y-0 md:p-0">
+                <th
+                  scope="row"
+                  class="block text-sm font-semibold text-ink-primary md:table-cell md:px-4 md:py-3.5 md:font-medium"
+                >
+                  {row.capability}
+                </th>
+                <td class="block text-sm text-ink-secondary md:table-cell md:px-4 md:py-3.5">
+                  <span class="mb-0.5 block font-mono text-[11px] font-medium text-ink-secondary tabular-nums md:hidden">
+                    Lite ($0, MIT)
+                  </span>
+                  <span>{row.lite}</span>
+                </td>
+                <td class="block text-sm text-ink-primary md:table-cell md:px-4 md:py-3.5">
+                  <span class="mb-0.5 block font-mono text-[11px] font-medium text-accent tabular-nums md:hidden">
+                    Pro ($49 / $99)
+                  </span>
+                  <span>{row.pro}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
